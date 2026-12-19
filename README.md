@@ -4,54 +4,65 @@
 
 **RTC / WebRTC Backend Engineer · Go Signaling Gateway · Device and Audio Reliability**
 
-I am a hands-on development lead and core Go backend engineer with 10+ years in software engineering, 6+ years in Go backend systems, device integration, and production delivery, and nearly 3 years focused on RTC / WebRTC gateways.
+`10+ yrs software engineering` · `6+ yrs Go backends` · `~3 yrs RTC / WebRTC` · `30+ large hospitals` · `1,500+ terminals / server`
 
-I have independently designed and implemented core Go gateway modules for hospital video calling, covering session state, SDP / ICE, coturn relay paths, weak-network recovery, media failures, and Android, Linux, Windows, and OpenHarmony integration. Within a 15+ member team, I have helped deliver systems used across 30+ large hospitals; a typical deployment covers 1,500+ terminals with one server.
+I am a hands-on development lead and core Go backend engineer focused on production RTC / WebRTC gateways, institutional device integration, and real-time audio reliability.
 
-[Website](https://www.lodan.me/) · [Engineering notes](https://www.lodan.me/posts/) · [X / Twitter](https://twitter.com/rodin990)
+I independently designed and implemented core Go gateway modules for hospital video calling—covering session state, SDP / ICE, coturn relay paths, weak-network recovery, media failure handling, and cross-platform integration across Android, Linux, Windows, and OpenHarmony. Within a 15+ member team, I led core backend delivery, cross-platform integration, and production issue resolution for systems deployed across 30+ large hospitals, where a typical single server supports 1,500+ terminals.
+
+[Website](https://www.lodan.me/) · [Engineering Notes](https://www.lodan.me/posts/) · [Email](mailto:brendenaudrina6287@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dan-luo-3704a21a4/) · [X](https://x.com/rodin990)
 
 ## What I Work On
 
-- **RTC control plane** — signaling, offer / answer, SDP / ICE, STUN / TURN, coturn, session state, timeout and hangup convergence, and abnormal cleanup.
-- **Production Go backends** — gRPC, HTTP, WebSocket, MQTT, MySQL, Redis, Prometheus / Grafana, concurrent services, lifecycle reliability, and field delivery.
-- **Media and device diagnosis** — Pion WebRTC, RTP, FFmpeg, AEC / AGC / NS, AEC_DUMP, Android audio, OpenHarmony AudioRenderer, weak networks, and complex LANs.
+| Area | Focus |
+| --- | --- |
+| **RTC Control Plane** | Signaling, offer / answer, SDP / ICE, STUN / TURN (`coturn`), explicit session state, idempotent timeout & hangup convergence, and abnormal cleanup |
+| **Production Go Backends** | `gRPC`, `HTTP`, `WebSocket`, `MQTT`, `MySQL`, `Redis`, `Prometheus` / `Grafana`, concurrent services, lifecycle reliability, and field delivery |
+| **Media & Device Diagnosis** | `Pion WebRTC`, `RTP`, `FFmpeg`, `AEC / AGC / NS`, `AEC_DUMP`, Android audio, OpenHarmony `AudioRenderer`, weak networks, and complex LANs |
 
 ## Selected Engineering Cases
 
 ### [WebSocket Half-Open Connections and gRPC Gateway Discovery](https://www.lodan.me/posts/webrtc-grpc-gateway-discovery-recovery/)
 
-Designed a recovery model for institutional device fleets where connections can appear alive while application messages no longer move. The case covers bidirectional reachability, automatic gateway discovery, explicit session state, and predictable hangup behavior.
+- **Problem:** In complex institutional LANs, client-initiated WebSocket connections can stay "half-open" (UI shows online while control messages stop moving), causing unreachable calls and stale sessions or media tracks.
+- **Approach & Outcome:** Shifted recovery to a bidirectional local gRPC Gateway model with automatic node discovery, central reachability/session state, idempotent server-side timeout & hangup fallback, and per-participant group track cleanup—validated across 5 fault-injection paths (mid-ring crash, network break, blocked control flow, single-peer leave, simultaneous timeout/hangup) so every failure converges cleanly.
 
 ### [Android WebRTC Audio 3A with AEC_DUMP](https://www.lodan.me/posts/android-webrtc-aecdump-audio-3a-debugging/)
 
-Turned subjective reports of echo, noise, clipping, and unstable loudness into inspectable evidence by comparing raw input, reverse playback reference, processed output, and Audio Processing Module settings.
+- **Problem:** On Android 14 (`RK3562`) WebRTC calls, subjective listening tests for echo, noise, clipping, and unstable loudness drifted across firmware and parameter changes.
+- **Approach & Outcome:** Built a reproducible two-device workflow using `AEC_DUMP`, `unpack_aecdump`, and Audacity across fixed 20 s test segments (far-end speech, near-end speech, double talk, room noise), separating `input.wav`, `reverse.wav`, `ref_out.wav`, and `settings.txt` into a 4-branch decision tree to isolate hardware clipping, missing render reference, and APM config mismatch before tuning AEC delay or 3A parameters.
 
 ### [OpenHarmony WebRTC Audio Playback Latency](https://www.lodan.me/posts/openharmony-arkweb-webrtc-audio-playback-latency/)
 
-Separated network and ICE health from a local playback failure using WebRTC statistics, AudioRenderer underruns, queued PCM behavior, and a native WebRTC comparison path.
+- **Problem:** On OpenHarmony 5.0 (`nweb / ArkWeb`), WebRTC calls developed multi-second audio lag despite healthy network stats (`packetsLost: 0`, RTT `2–21 ms`, jitter `22–31 ms`, steady byte growth).
+- **Approach & Outcome:** Traced device logs showing `AudioRendererSinkInner::RenderFrame` taking `100–106 ms` per frame (`len[7056]`), triggering continuous `AudioRenderer` underruns while upper PCM buffers stayed non-empty and kept queuing stale audio; ruled out network/ICE and audio hardware codecs, and set up a native WebRTC m120 (`ohos_webrtc`) A/B path to isolate ArkWeb sink bottlenecks from AudioServer/HAL scheduling.
 
-[Read all engineering notes](https://www.lodan.me/posts/)
+[Read all engineering notes →](https://www.lodan.me/posts/)
 
 ## Selected Public Work
 
-### [ohscrcpy](https://www.lodan.me/posts/ohscrcpy-openharmony-remote-screen-control/)
+### [ohscrcpy](https://github.com/snowlyg/ohscrcpy-releases)
 
-A Windows screen-mirroring and remote-control tool for OpenHarmony and Android devices. It supports ADB / HDC device routing, multi-device workflows, LAN connections, offline distribution, and verified application updates.
+A Windows screen-mirroring, remote-control, and debugging workspace for OpenHarmony and Android devices (precompiled Windows releases; ADB / HDC unified routing, multi-device control, HAP/APK management, SSH/SFTP, runtime logs, PNG/WebM capture, and SHA-256 verified updates with rollback).
 
-[Product notes](https://www.lodan.me/posts/ohscrcpy-openharmony-remote-screen-control/) · [Releases](https://github.com/snowlyg/ohscrcpy-releases/releases)
+[Product page](https://www.lodan.me/products/ohscrcpy/) · [Design notes](https://www.lodan.me/posts/ohscrcpy-openharmony-remote-screen-control/) · [Windows Releases](https://github.com/snowlyg/ohscrcpy-releases/releases)
 
 ### [AndroidWebRTCGradle](https://github.com/snowlyg/AndroidWebRTCGradle)
 
-A public Android WebRTC sample used as a reproducible debugging utility for two-device calls and AEC_DUMP capture. It is intentionally presented as a diagnostic tool rather than a production client.
+A public Android WebRTC sample used as a reproducible debugging utility for two-device calls and `AEC_DUMP` capture. Intentionally scoped as a diagnostic tool rather than a production client.
 
 ### [GoEasyFfmpeg](https://github.com/snowlyg/GoEasyFfmpeg)
 
-An earlier Go service for managing FFmpeg streaming processes across RTMP, RTSP, HLS, and FLV workflows. It extends EasyDarwin work and records practical implementation tradeoffs and known limitations.
+An earlier Go service for managing FFmpeg streaming processes across RTMP, RTSP, HLS, and FLV workflows, extending EasyDarwin and documenting practical implementation tradeoffs and known limitations.
 
 ### [iris-admin](https://github.com/snowlyg/iris-admin)
 
-Earlier open-source Go work: a web admin and RBAC foundation built around Iris / Gin, GORM, Casbin, Redis, Docker, JWT, and REST APIs, with 680+ GitHub stars.
+Earlier open-source Go work: a web admin and RBAC foundation built with Iris / Gin, GORM, Casbin, Redis, Docker, JWT, and REST APIs (`680+` GitHub stars).
 
-## Current Focus
+## Current Focus & Contact
 
-I am open to Go backend, RTC infrastructure, real-time media, and device-platform reliability roles or technical collaboration.
+Open to Go backend, RTC infrastructure, real-time media, and device-platform reliability roles or technical collaboration.
+
+- **Email:** [brendenaudrina6287@gmail.com](mailto:brendenaudrina6287@gmail.com)
+- **LinkedIn:** [linkedin.com/in/dan-luo-3704a21a4](https://www.linkedin.com/in/dan-luo-3704a21a4/)
+- **Website & Contact:** [lodan.me/contact](https://www.lodan.me/contact/) · [X (@rodin990)](https://x.com/rodin990)
