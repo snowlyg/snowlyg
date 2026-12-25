@@ -2,13 +2,15 @@
 
 # 罗丹 · Rodin Luo
 
-**RTC / WebRTC 后端工程师 · Go 信令网关 · 设备与音频稳定性**
+**Go 后端 & RTC / WebRTC 工程师 · 信令网关 · 端云音频与实时语音 AI**
 
 `10+ 年软件开发` · `6+ 年 Go 后端` · `近 3 年 RTC / WebRTC` · `30+ 大型医院交付` · `单机 1500+ 终端`
 
 我是一名偏一线实战的开发主管和核心 Go 后端工程师，专注于生产级 RTC / WebRTC 网关、机构设备接入与实时音频稳定性。
 
-我曾独立设计并实现院内视频电话的 Go 网关核心模块，覆盖会话状态、SDP / ICE、coturn 中继路径、弱网恢复、音视频异常处理，以及 Android、Linux、Windows 和 OpenHarmony 跨端集成。在 15+ 人团队中承担核心研发、跨端联调和生产问题推进，交付的系统覆盖 30+ 大型医院，典型项目由 1 台服务器承载 1500+ 终端。
+我曾独立设计并交付院内视频电话的 Go 音视频网关核心模块（约 7 万行 Go、1400+ 次提交），覆盖显式会话状态、SDP / ICE、coturn 中继路径、弱网恢复、音视频异常处理，以及 Android、Linux、Windows 和 OpenHarmony 跨端集成。在 15+ 人团队中承担核心研发、跨端联调和生产问题推进，交付的系统覆盖 30+ 大型医院，典型项目由 1 台服务器承载 1500+ 终端；新版网关替换旧版后，医院端问题反馈由频繁降至 1–2 年仅 2–3 次，且均为硬件或院内网络 / 实施原因。
+
+近期，我将这套 RTC 与音频排障能力延伸至**端侧音频与实时语音 AI**，实践 `FunASR / SenseVoice` 流式实时字幕、离线 `Matcha-TTS` 语音合成与 `sherpa-onnx` 端侧推理。
 
 [个人网站](https://www.lodan.me/zh-cn/) · [技术文章](https://www.lodan.me/zh-cn/posts/) · [Email](mailto:brendenaudrina6287@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dan-luo-3704a21a4/) · [X](https://x.com/rodin990)
 
@@ -16,9 +18,10 @@
 
 | 方向 | 核心实践 |
 | --- | --- |
-| **RTC 控制面** | 信令、offer / answer、SDP / ICE、STUN / TURN（`coturn`）、显式会话状态、幂等超时与挂断收敛、异常资源清理 |
-| **生产级 Go 后端** | `gRPC`、`HTTP`、`WebSocket`、`MQTT`、`MySQL`、`Redis`、`Prometheus` / `Grafana`、并发服务、生命周期可靠性与现场交付 |
-| **媒体与设备诊断** | `Pion WebRTC`、`RTP`、`FFmpeg`、`AEC / AGC / NS`、`AEC_DUMP`、Android Audio、OpenHarmony `AudioRenderer`、弱网与复杂局域网 |
+| **RTC 控制面** | 信令、offer / answer、SDP / ICE、STUN / TURN（`coturn`、`pion/turn`）、显式会话状态、幂等超时与挂断收敛、异常资源清理 |
+| **生产级 Go 后端** | `gRPC`、`HTTP`、`WebSocket`、`MQTT`、`gomobile`、`MySQL`、`Redis`、`Prometheus` / `Grafana`、并发服务、生命周期可靠性与现场交付 |
+| **媒体与设备诊断** | `Pion WebRTC`、`RTP`、`FFmpeg`、`AEC / AGC / NS`、`AEC_DUMP`、Android Audio、OpenHarmony ArkTS 与 `AudioRenderer`、弱网与复杂局域网 |
+| **端侧音频与语音 AI** | `FunASR / SenseVoice` 流式字幕、`Matcha-TTS` 离线合成、`sherpa-onnx` / `ONNX` 端侧推理、流式延迟与打断（barge-in）探索 |
 
 ## 代表排障案例
 
@@ -47,6 +50,12 @@
 
 [产品介绍](https://www.lodan.me/zh-cn/products/ohscrcpy/) · [设计笔记](https://www.lodan.me/zh-cn/posts/ohscrcpy-openharmony-remote-screen-control/) · [Windows 版本下载](https://github.com/snowlyg/ohscrcpy-releases/releases)
 
+### [matcha-tts-release](https://github.com/snowlyg/matcha-tts-release)
+
+基于 Matcha-TTS 的离线语音合成引擎，本仓库公开发布 Android 多架构 APK（注册为标准系统 TTS 服务，包名 `com.google.android.tts`），支持本地中文合成、英文字母逐拼播报及上下文数字读法，无需联网即可运行。另已完成 **OpenHarmony（开源鸿蒙）** 离线适配（未直接开源，有需求可付费咨询）。
+
+[最新版本下载](https://github.com/snowlyg/matcha-tts-release/releases/latest) · [付费咨询](https://www.lodan.me/zh-cn/contact/)
+
 ### [AndroidWebRTCGradle](https://github.com/snowlyg/AndroidWebRTCGradle)
 
 用于双设备通话复现与 `AEC_DUMP` 采集的公开 Android WebRTC 示例。明确定位为可复现排障工具，而非生产客户端。
@@ -61,7 +70,7 @@
 
 ## 当前方向与联系
 
-目前开放 Go 后端、RTC 基础设施、实时音视频及设备平台稳定性相关职位或技术合作。
+目前开放 Go 后端、RTC / WebRTC 基础设施、实时音频 / 语音 AI 系统及设备平台稳定性相关职位（国内或海外 / 远程）或技术合作。
 
 - **Email：** [brendenaudrina6287@gmail.com](mailto:brendenaudrina6287@gmail.com)
 - **LinkedIn：** [linkedin.com/in/dan-luo-3704a21a4](https://www.linkedin.com/in/dan-luo-3704a21a4/)

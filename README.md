@@ -2,13 +2,15 @@
 
 # Rodin Luo
 
-**RTC / WebRTC Backend Engineer · Go Signaling Gateway · Device and Audio Reliability**
+**Go Backend & RTC / WebRTC Engineer · Signaling Gateways · Edge Audio & Real-time Voice AI**
 
 `10+ yrs software engineering` · `6+ yrs Go backends` · `~3 yrs RTC / WebRTC` · `30+ large hospitals` · `1,500+ terminals / server`
 
 I am a hands-on development lead and core Go backend engineer focused on production RTC / WebRTC gateways, institutional device integration, and real-time audio reliability.
 
-I independently designed and implemented core Go gateway modules for hospital video calling—covering session state, SDP / ICE, coturn relay paths, weak-network recovery, media failure handling, and cross-platform integration across Android, Linux, Windows, and OpenHarmony. Within a 15+ member team, I led core backend delivery, cross-platform integration, and production issue resolution for systems deployed across 30+ large hospitals, where a typical single server supports 1,500+ terminals.
+I independently designed and delivered a core Go audio/video gateway (~70k lines of Go, 1,400+ commits) for hospital video calling—covering explicit session state, SDP / ICE, coturn relay paths, weak-network recovery, media failure handling, and cross-platform integration across Android, Linux, Windows, and OpenHarmony. Within a 15+ member team, I led core backend delivery, cross-platform integration, and production issue resolution for systems deployed across 30+ large hospitals, where a typical single server supports 1,500+ terminals. After replacing the legacy gateway, hospital-reported issues dropped from frequent to just 2–3 in one to two years, all traced to hardware or on-site network/installation practices.
+
+Recently, I have been extending this RTC and audio-troubleshooting foundation into **Edge Audio & Real-time Voice AI**—integrating `FunASR / SenseVoice` streaming live captions, offline `Matcha-TTS` synthesis, and `sherpa-onnx` on-device speech inference.
 
 [Website](https://www.lodan.me/) · [Engineering Notes](https://www.lodan.me/posts/) · [Email](mailto:brendenaudrina6287@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dan-luo-3704a21a4/) · [X](https://x.com/rodin990)
 
@@ -16,9 +18,10 @@ I independently designed and implemented core Go gateway modules for hospital vi
 
 | Area | Focus |
 | --- | --- |
-| **RTC Control Plane** | Signaling, offer / answer, SDP / ICE, STUN / TURN (`coturn`), explicit session state, idempotent timeout & hangup convergence, and abnormal cleanup |
-| **Production Go Backends** | `gRPC`, `HTTP`, `WebSocket`, `MQTT`, `MySQL`, `Redis`, `Prometheus` / `Grafana`, concurrent services, lifecycle reliability, and field delivery |
-| **Media & Device Diagnosis** | `Pion WebRTC`, `RTP`, `FFmpeg`, `AEC / AGC / NS`, `AEC_DUMP`, Android audio, OpenHarmony `AudioRenderer`, weak networks, and complex LANs |
+| **RTC Control Plane** | Signaling, offer / answer, SDP / ICE, STUN / TURN (`coturn`, `pion/turn`), explicit session state, idempotent timeout & hangup convergence, and abnormal cleanup |
+| **Production Go Backends** | `gRPC`, `HTTP`, `WebSocket`, `MQTT`, `gomobile`, `MySQL`, `Redis`, `Prometheus` / `Grafana`, concurrent services, lifecycle reliability, and field delivery |
+| **Media & Device Diagnosis** | `Pion WebRTC`, `RTP`, `FFmpeg`, `AEC / AGC / NS`, `AEC_DUMP`, Android audio, OpenHarmony ArkTS & `AudioRenderer`, weak networks, and complex LANs |
+| **Edge Audio & Voice AI** | `FunASR / SenseVoice` live captions, `Matcha-TTS` offline synthesis, `sherpa-onnx` / `ONNX` edge speech workflows, streaming latency & barge-in exploration |
 
 ## Selected Engineering Cases
 
@@ -47,6 +50,12 @@ A Windows screen-mirroring, remote-control, and debugging workspace for OpenHarm
 
 [Product page](https://www.lodan.me/products/ohscrcpy/) · [Design notes](https://www.lodan.me/posts/ohscrcpy-openharmony-remote-screen-control/) · [Windows Releases](https://github.com/snowlyg/ohscrcpy-releases/releases)
 
+### [matcha-tts-release](https://github.com/snowlyg/matcha-tts-release)
+
+Precompiled multi-ABI Android APK releases for an offline Matcha-TTS engine registered as a standard Android system TTS service (`com.google.android.tts`). Supports local Chinese speech synthesis, letter-by-letter English readout, and context-aware number pronunciation with no network dependency. An **OpenHarmony** offline adaptation is also available (not directly open-sourced; paid consultation available).
+
+[Latest Releases](https://github.com/snowlyg/matcha-tts-release/releases/latest) · [Consultation](https://www.lodan.me/contact/)
+
 ### [AndroidWebRTCGradle](https://github.com/snowlyg/AndroidWebRTCGradle)
 
 A public Android WebRTC sample used as a reproducible debugging utility for two-device calls and `AEC_DUMP` capture. Intentionally scoped as a diagnostic tool rather than a production client.
@@ -61,7 +70,7 @@ Earlier open-source Go work: a web admin and RBAC foundation built with Iris / G
 
 ## Current Focus & Contact
 
-Open to Go backend, RTC infrastructure, real-time media, and device-platform reliability roles or technical collaboration.
+Open to Go backend, RTC / WebRTC infrastructure, real-time audio / voice AI systems, and device-platform reliability roles (domestic or remote/international) or technical collaboration.
 
 - **Email:** [brendenaudrina6287@gmail.com](mailto:brendenaudrina6287@gmail.com)
 - **LinkedIn:** [linkedin.com/in/dan-luo-3704a21a4](https://www.linkedin.com/in/dan-luo-3704a21a4/)
