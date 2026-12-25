@@ -12,7 +12,7 @@ I independently designed and delivered a core Go audio/video gateway (~70k lines
 
 Recently, I have been extending this RTC and audio-troubleshooting foundation into **Edge Audio & Real-time Voice AI**—integrating `FunASR / SenseVoice` streaming live captions, offline `Matcha-TTS` synthesis, and `sherpa-onnx` on-device speech inference.
 
-[Website](https://www.lodan.me/) · [Engineering Notes](https://www.lodan.me/posts/) · [Email](mailto:brendenaudrina6287@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dan-luo-3704a21a4/) · [X](https://x.com/rodin990)
+[Website](https://www.lodan.me/) · [Engineering Notes](https://www.lodan.me/posts/) · [Email](mailto:brendenaudrina6287@gmail.com) · [LinkedIn](https://www.linkedin.com/in/rodin-luo-3704a21a4/) · [X](https://x.com/rodin990)
 
 ## What I Work On
 
@@ -79,5 +79,5 @@ Earlier open-source Go work: a web admin and RBAC foundation built with Iris / G
 Open to Go backend, RTC / WebRTC infrastructure, real-time audio / voice AI systems, and device-platform reliability roles (domestic or remote/international) or technical collaboration.
 
 - **Email:** [brendenaudrina6287@gmail.com](mailto:brendenaudrina6287@gmail.com)
-- **LinkedIn:** [linkedin.com/in/dan-luo-3704a21a4](https://www.linkedin.com/in/dan-luo-3704a21a4/)
+- **LinkedIn:** [linkedin.com/in/rodin-luo-3704a21a4](https://www.linkedin.com/in/rodin-luo-3704a21a4/)
 - **Website & Contact:** [lodan.me/contact](https://www.lodan.me/contact/) · [X (@rodin990)](https://x.com/rodin990)

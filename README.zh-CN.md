@@ -12,7 +12,7 @@
 
 近期，我将这套 RTC 与音频排障能力延伸至**端侧音频与实时语音 AI**，实践 `FunASR / SenseVoice` 流式实时字幕、离线 `Matcha-TTS` 语音合成与 `sherpa-onnx` 端侧推理。
 
-[个人网站](https://www.lodan.me/zh-cn/) · [技术文章](https://www.lodan.me/zh-cn/posts/) · [Email](mailto:brendenaudrina6287@gmail.com) · [LinkedIn](https://www.linkedin.com/in/dan-luo-3704a21a4/) · [X](https://x.com/rodin990)
+[个人网站](https://www.lodan.me/zh-cn/) · [技术文章](https://www.lodan.me/zh-cn/posts/) · [Email](mailto:brendenaudrina6287@gmail.com) · [LinkedIn](https://www.linkedin.com/in/rodin-luo-3704a21a4/) · [X](https://x.com/rodin990)
 
 ## 专注方向
 
@@ -79,5 +79,5 @@
 目前开放 Go 后端、RTC / WebRTC 基础设施、实时音频 / 语音 AI 系统及设备平台稳定性相关职位（国内或海外 / 远程）或技术合作。
 
 - **Email：** [brendenaudrina6287@gmail.com](mailto:brendenaudrina6287@gmail.com)
-- **LinkedIn：** [linkedin.com/in/dan-luo-3704a21a4](https://www.linkedin.com/in/dan-luo-3704a21a4/)
+- **LinkedIn：** [linkedin.com/in/rodin-luo-3704a21a4](https://www.linkedin.com/in/rodin-luo-3704a21a4/)
 - **个人网站与联系页：** [lodan.me/zh-cn/contact](https://www.lodan.me/zh-cn/contact/) · [X (@rodin990)](https://x.com/rodin990)
