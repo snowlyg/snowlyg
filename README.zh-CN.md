@@ -20,7 +20,8 @@
 | --- | --- |
 | **RTC 控制面** | 信令、offer / answer、SDP / ICE、STUN / TURN（`coturn`、`pion/turn`）、显式会话状态、幂等超时与挂断收敛、异常资源清理 |
 | **生产级 Go 后端** | `gRPC`、`HTTP`、`WebSocket`、`MQTT`、`gomobile`、`MySQL`、`Redis`、`Prometheus` / `Grafana`、并发服务、生命周期可靠性与现场交付 |
-| **媒体与设备诊断** | `Pion WebRTC`、`RTP`、`FFmpeg`、`AEC / AGC / NS`、`AEC_DUMP`、Android Audio、OpenHarmony ArkTS 与 `AudioRenderer`、弱网与复杂局域网 |
+| **媒体与设备诊断** | `Pion WebRTC`、`RTP`、`FFmpeg`、`AEC / AGC / NS`、`AEC_DUMP`、Android Audio、弱网与复杂局域网 |
+| **开源鸿蒙适配** | 原生 WebRTC 移植（`C++`、API 23 ARM32）、`OHAudio` / `AudioRenderer` 与 AEC3 速率/延迟对齐、NV12 硬件 AVC 与相机背压、ArkTS 音视频客户端包、`sherpa-onnx` 离线 TTS、`HDC` / HiLog 调试工具（`ohscrcpy`） |
 | **端侧音频与语音 AI** | `FunASR / SenseVoice` 流式字幕、`Matcha-TTS` 离线合成、`sherpa-onnx` / `ONNX` 端侧推理、流式延迟与打断（barge-in）探索 |
 
 ## 代表排障案例
@@ -40,21 +41,26 @@
 - **问题：** OpenHarmony 5.0（`nweb / ArkWeb`）与 Chrome 通话时音频延迟累积至数秒，但 WebRTC 网络指标正常（`packetsLost: 0`，RTT `2~21 ms`，jitter `22~31 ms`，收发字节持续增长）。
 - **方案与结果：** 结合设备日志定位到 `AudioRendererSinkInner::RenderFrame` 单次耗时高达 `100~106 ms`（`len[7056]`），引发持续 `AudioRenderer` underrun，同时上层非空缓存持续排队旧 PCM；由此排除网络/ICE 与音频硬编解码误判，并建立 native WebRTC m120（`ohos_webrtc`）对照路径，清晰隔离 ArkWeb 播放 sink 与 AudioServer/HAL 调度边界。
 
+### [OpenHarmony 原生 WebRTC 移植：区分回声延迟与采放速率偏差](https://www.lodan.me/zh-cn/posts/openharmony-native-webrtc-audio-3a-port/)
+
+- **问题：** 同一台平板从 Android M124 迁移到 OpenHarmony API 23（ARM32）后，免提通话虽然正常接通，但回声问题重新出现。
+- **方案与结果：** 播放三组参考音（`900 Hz`、`1,370 Hz`、`2,000 Hz`）实测出约 8% 的采放速率偏差（`0.9146–0.9197`，接近 `44.1 / 48 kHz = 0.91875`），而非单纯固定延迟；基于 `OHAudio` 帧位置速率估算实现采集侧 sinc 重采样，搭建可选的分块 FFT 参考对齐验证路径（开发机上 `147.4 ms → 89.2 ms`），并在 API 23 真机确认 AEC3 正常消费对齐帧（`reverse_ok` / `capture_ok` = `5800`），同时修复外部延迟越界崩溃并补齐 `[0, MaxDelay()]` 钳位回归测试。
+
 [阅读全部技术文章 →](https://www.lodan.me/zh-cn/posts/)
 
 ## 代表公开项目
 
 ### [ohscrcpy](https://github.com/snowlyg/ohscrcpy-releases)
 
-面向 OpenHarmony 和 Android 设备的 Windows 投屏、远程控制与调试工作台（Windows 预编译发布仓库；支持 ADB / HDC 统一路由、多设备控制、HAP/APK 管理、SSH/SFTP、运行日志、PNG 截图与 WebM 录屏，以及带 SHA-256 校验与回滚的应用更新）。
+面向 OpenHarmony 和 Android 设备的 Windows 投屏、远程控制与调试工作台（Windows 预编译发布仓库；支持 ADB / HDC 统一路由、多设备控制、HAP/APK 管理、SSH/SFTP、HiLog / Logcat 运行日志、PNG 截图与 WebM 录屏，以及带 SHA-256 校验与回滚的应用更新）。
 
 [产品介绍](https://www.lodan.me/zh-cn/products/ohscrcpy/) · [设计笔记](https://www.lodan.me/zh-cn/posts/ohscrcpy-openharmony-remote-screen-control/) · [Windows 版本下载](https://github.com/snowlyg/ohscrcpy-releases/releases)
 
 ### [matcha-tts-release](https://github.com/snowlyg/matcha-tts-release)
 
-基于 Matcha-TTS 的离线语音合成引擎，本仓库公开发布 Android 多架构 APK（注册为标准系统 TTS 服务，包名 `com.google.android.tts`），支持本地中文合成、英文字母逐拼播报及上下文数字读法，无需联网即可运行。另已完成 **OpenHarmony（开源鸿蒙）** 离线适配（未直接开源，有需求可付费咨询）。
+基于 Matcha-TTS 与 `sherpa-onnx` 的离线语音合成引擎，本仓库公开发布 Android 多架构 APK（注册为标准系统 TTS 服务，包名 `com.google.android.tts`），支持本地中文合成、英文字母逐拼播报及上下文数字读法，无需联网即可运行。Android 与 **OpenHarmony（开源鸿蒙）** 双端统一文本归一化规则，并支持自定义词典、请求取消与短语缓存；开源鸿蒙适配版本未直接开源，有需求可付费咨询。
 
-[最新版本下载](https://github.com/snowlyg/matcha-tts-release/releases/latest) · [付费咨询](https://www.lodan.me/zh-cn/contact/)
+[产品介绍](https://www.lodan.me/zh-cn/products/matcha-tts/) · [最新版本下载](https://github.com/snowlyg/matcha-tts-release/releases/latest) · [付费咨询](https://www.lodan.me/zh-cn/contact/)
 
 ### [AndroidWebRTCGradle](https://github.com/snowlyg/AndroidWebRTCGradle)
 

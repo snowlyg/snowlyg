@@ -20,7 +20,8 @@ Recently, I have been extending this RTC and audio-troubleshooting foundation in
 | --- | --- |
 | **RTC Control Plane** | Signaling, offer / answer, SDP / ICE, STUN / TURN (`coturn`, `pion/turn`), explicit session state, idempotent timeout & hangup convergence, and abnormal cleanup |
 | **Production Go Backends** | `gRPC`, `HTTP`, `WebSocket`, `MQTT`, `gomobile`, `MySQL`, `Redis`, `Prometheus` / `Grafana`, concurrent services, lifecycle reliability, and field delivery |
-| **Media & Device Diagnosis** | `Pion WebRTC`, `RTP`, `FFmpeg`, `AEC / AGC / NS`, `AEC_DUMP`, Android audio, OpenHarmony ArkTS & `AudioRenderer`, weak networks, and complex LANs |
+| **Media & Device Diagnosis** | `Pion WebRTC`, `RTP`, `FFmpeg`, `AEC / AGC / NS`, `AEC_DUMP`, Android audio, weak networks, and complex LANs |
+| **OpenHarmony Adaptation** | Native WebRTC port (`C++`, API 23 ARM32), `OHAudio` / `AudioRenderer` & AEC3 rate/delay alignment, NV12 hardware AVC & camera backpressure, ArkTS RTC client packages, `sherpa-onnx` offline TTS, `HDC` / HiLog tooling (`ohscrcpy`) |
 | **Edge Audio & Voice AI** | `FunASR / SenseVoice` live captions, `Matcha-TTS` offline synthesis, `sherpa-onnx` / `ONNX` edge speech workflows, streaming latency & barge-in exploration |
 
 ## Selected Engineering Cases
@@ -40,21 +41,26 @@ Recently, I have been extending this RTC and audio-troubleshooting foundation in
 - **Problem:** On OpenHarmony 5.0 (`nweb / ArkWeb`), WebRTC calls developed multi-second audio lag despite healthy network stats (`packetsLost: 0`, RTT `2–21 ms`, jitter `22–31 ms`, steady byte growth).
 - **Approach & Outcome:** Traced device logs showing `AudioRendererSinkInner::RenderFrame` taking `100–106 ms` per frame (`len[7056]`), triggering continuous `AudioRenderer` underruns while upper PCM buffers stayed non-empty and kept queuing stale audio; ruled out network/ICE and audio hardware codecs, and set up a native WebRTC m120 (`ohos_webrtc`) A/B path to isolate ArkWeb sink bottlenecks from AudioServer/HAL scheduling.
 
+### [OpenHarmony Native WebRTC Port: Separating Delay from Timing-Rate Mismatch](https://www.lodan.me/posts/openharmony-native-webrtc-audio-3a-port/)
+
+- **Problem:** Moving speakerphone calls on the same tablet from Android M124 to OpenHarmony API 23 (ARM32) brought back severe echo even though media sessions connected cleanly.
+- **Approach & Outcome:** Played three reference tones (`900 Hz`, `1,370 Hz`, `2,000 Hz`) and measured an ~8% capture-vs-playback rate mismatch (`0.9146–0.9197`, near `44.1 / 48 kHz = 0.91875`) rather than a fixed delay; implemented capture-side sinc resampling with `OHAudio` frame-position rate estimation, built an opt-in block-FFT reference-alignment verification path (`147.4 ms → 89.2 ms` on dev host) confirming AEC3 consumed aligned frames on API 23 hardware (`reverse_ok` / `capture_ok` = `5800`), and fixed an external-delay out-of-bounds crash with `[0, MaxDelay()]` clamping and regression tests.
+
 [Read all engineering notes →](https://www.lodan.me/posts/)
 
 ## Selected Public Work
 
 ### [ohscrcpy](https://github.com/snowlyg/ohscrcpy-releases)
 
-A Windows screen-mirroring, remote-control, and debugging workspace for OpenHarmony and Android devices (precompiled Windows releases; ADB / HDC unified routing, multi-device control, HAP/APK management, SSH/SFTP, runtime logs, PNG/WebM capture, and SHA-256 verified updates with rollback).
+A Windows screen-mirroring, remote-control, and debugging workspace for OpenHarmony and Android devices (precompiled Windows releases; ADB / HDC unified routing, multi-device control, HAP/APK management, SSH/SFTP, runtime logs including HiLog / Logcat, PNG/WebM capture, and SHA-256 verified updates with rollback).
 
 [Product page](https://www.lodan.me/products/ohscrcpy/) · [Design notes](https://www.lodan.me/posts/ohscrcpy-openharmony-remote-screen-control/) · [Windows Releases](https://github.com/snowlyg/ohscrcpy-releases/releases)
 
 ### [matcha-tts-release](https://github.com/snowlyg/matcha-tts-release)
 
-Precompiled multi-ABI Android APK releases for an offline Matcha-TTS engine registered as a standard Android system TTS service (`com.google.android.tts`). Supports local Chinese speech synthesis, letter-by-letter English readout, and context-aware number pronunciation with no network dependency. An **OpenHarmony** offline adaptation is also available (not directly open-sourced; paid consultation available).
+Precompiled multi-ABI Android APK releases for an offline Matcha-TTS engine (`sherpa-onnx`) registered as a standard Android system TTS service (`com.google.android.tts`). Supports local Chinese speech synthesis, letter-by-letter English readout, and context-aware number pronunciation with no network dependency—sharing aligned text normalization rules, custom lexicon overrides, request cancellation, and short-phrase caching across Android and **OpenHarmony** (OpenHarmony adaptation is not directly open-sourced; paid consultation available).
 
-[Latest Releases](https://github.com/snowlyg/matcha-tts-release/releases/latest) · [Consultation](https://www.lodan.me/contact/)
+[Product page](https://www.lodan.me/products/matcha-tts/) · [Latest Releases](https://github.com/snowlyg/matcha-tts-release/releases/latest) · [Consultation](https://www.lodan.me/contact/)
 
 ### [AndroidWebRTCGradle](https://github.com/snowlyg/AndroidWebRTCGradle)
 
